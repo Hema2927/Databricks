@@ -1,0 +1,85 @@
+{
+  "datasets": [
+    {
+      "name": "a0e26829",
+      "displayName": "Customer Info and Demographics Overview Dataset",
+      "queryLines": [
+        "SELECT\r\n",
+        "    customer_id,\r\n",
+        "    age,\r\n",
+        "    email,\r\n",
+        "    city,\r\n",
+        "    department\r\n",
+        "FROM demo_catalog.demo_schema.customers_partitioned;\r\n",
+        "SELECT COUNT(*) AS total_customers\r\n",
+        "FROM demo_catalog.demo_schema.customers_partitioned;"
+      ]
+    },
+    {
+      "name": "28d64400",
+      "displayName": "Customer Count Summary from Partitioned Data",
+      "queryLines": [
+        "SELECT COUNT(*) AS total_customers\r\n",
+        "FROM demo_catalog.demo_schema.customers_partitioned;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "4008cb57",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "t",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a0e26829",
+                  "fields": [
+                    {
+                      "name": "sum(total_customers)",
+                      "expression": "SUM(`total_customers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "TOTAL CUSTOMERS\n"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_customers)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
